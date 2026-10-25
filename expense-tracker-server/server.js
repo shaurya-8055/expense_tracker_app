@@ -8,6 +8,9 @@ const app = express();
 const port = process.env.PORT || 8080;
 
 // Database connection
+if (!process.env.DATABASE_URL) {
+    throw new Error('DATABASE_URL is not set. Copy .env.example to .env (or set it in the host environment).');
+}
 const pool = new Pool({
     connectionString: process.env.DATABASE_URL,
     ssl: process.env.DATABASE_URL.includes('neon.tech') ? { rejectUnauthorized: false } : false
@@ -72,6 +75,11 @@ app.get('/health', (req, res) => {
 const bcrypt = require('bcryptjs');
 const jwt = require('jsonwebtoken');
 
+// ponytail: production only warns for now so the live deploy keeps running;
+// once JWT_SECRET is set on the host, replace the warning with a throw.
+if (!process.env.JWT_SECRET && process.env.NODE_ENV === 'production') {
+    console.error('WARNING: JWT_SECRET is not set in production. Tokens are signed with a public default and can be forged. Set JWT_SECRET in the host environment.');
+}
 const JWT_SECRET = process.env.JWT_SECRET || 'your-secret-key-change-in-production';
 
 // Authentication middleware

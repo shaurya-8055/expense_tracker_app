@@ -4,6 +4,8 @@ A beautiful, feature-rich expense tracking application built with Flutter. Track
 
 **Currency: Indian Rupee (₹)**
 
+**Live demo:** https://shaurya-8055.github.io/expense_tracker_app/
+
 ## ✨ Features
 
 ### 📊 Personal Expense Tracking
@@ -64,44 +66,6 @@ A beautiful, feature-rich expense tracking application built with Flutter. Track
 - **Responsive Layout**: Works great on all screen sizes
 - **Quick Action Buttons**: Fast access to frequently used features
 
-## ✨ Features
-
-### 📊 Core Functionality
-
-- **Add/Edit/Delete Expenses**: Easily manage your expenses with a clean, intuitive interface
-- **Category Management**: Organize expenses into 8 categories:
-  - 🍔 Food
-  - 🚗 Transport
-  - 🛍️ Shopping
-  - 📄 Bills
-  - 🎬 Entertainment
-  - 💊 Health
-  - 📚 Education
-  - 📦 Other
-
-### 📈 Analytics & Visualization
-
-- **Interactive Pie Charts**: Visualize spending by category
-- **Period-based Statistics**: View expenses by week, month, or year
-- **Category Breakdown**: Detailed breakdown with percentages and progress bars
-- **Monthly Summary**: Quick overview of current month's spending
-
-### 🔍 Advanced Features
-
-- **Search**: Find expenses quickly by title or notes
-- **Filter by Category**: Focus on specific expense categories
-- **Date Range Filtering**: View expenses within custom date ranges
-- **Swipe to Delete**: Quick gesture-based deletion
-- **Persistent Storage**: All data saved locally using SharedPreferences
-
-### 🎨 Beautiful UI
-
-- **Modern Material Design 3**: Clean, contemporary interface
-- **Gradient Cards**: Eye-catching visual elements
-- **Color-coded Categories**: Each category has unique colors and icons
-- **Smooth Animations**: Polished user experience
-- **Responsive Layout**: Works great on all screen sizes
-
 ## 🏗️ Project Structure
 
 ```
@@ -140,6 +104,7 @@ lib/
 - **Charts**: FL Chart
 - **Date Formatting**: Intl
 - **Unique IDs**: UUID
+- **Backend** (`expense-tracker-server/`): Node.js, Express, WebSocket (`ws`), PostgreSQL (Neon), JWT auth with bcrypt; deployed on Vercel
 
 ## 📦 Dependencies
 
@@ -169,7 +134,7 @@ dependencies:
 1. **Clone the repository**
 
    ```bash
-   git clone <your-repo-url>
+   git clone https://github.com/shaurya-8055/expense_tracker_app.git
    cd expense_tracker_app
    ```
 
@@ -183,6 +148,20 @@ dependencies:
    ```bash
    flutter run
    ```
+
+### Backend (optional, for login and real-time sync)
+
+```bash
+cd expense-tracker-server
+cp .env.example .env   # set DATABASE_URL, JWT_SECRET, PORT
+npm install
+node setup-database.js # creates the tables
+npm start
+```
+
+Point the app at your server in `lib/utils/constants.dart` (`ServerConfig`). In production, set `DATABASE_URL` and `JWT_SECRET` in the host's environment variables, never in a committed file.
+
+The web demo is served by GitHub Pages from the `gh-pages` branch; redeploy it with the manual "Deploy Flutter Web App" workflow.
 
 ## 📱 How to Use
 
@@ -293,12 +272,7 @@ Uses **Provider** pattern for:
 
 ## 🔒 Data Persistence
 
-All expenses are stored locally using **SharedPreferences**:
-
-- Automatic saving on add/edit/delete
-- JSON serialization
-- No internet required
-- Privacy-focused (data never leaves device)
+Personal data is stored locally with **SharedPreferences** (automatic saving, JSON serialization, works offline). Accounts, friends and shared expenses sync through the backend over REST and WebSocket.
 
 ## 🤝 Contributing
 
@@ -306,7 +280,7 @@ Contributions are welcome! Please feel free to submit a Pull Request.
 
 ## 📄 License
 
-This project is open source and available under the MIT License.
+MIT, see [LICENSE](LICENSE).
 
 ## 👨‍💻 Developer
 
