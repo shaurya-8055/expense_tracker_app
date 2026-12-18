@@ -1,5 +1,7 @@
 # 💰 Expense Tracker App
 
+[![CI](https://github.com/shaurya-8055/expense_tracker_app/actions/workflows/ci.yml/badge.svg)](https://github.com/shaurya-8055/expense_tracker_app/actions/workflows/ci.yml)
+
 A beautiful, feature-rich expense tracking application built with Flutter. Track your spending, manage credit/debt (Udhari), split expenses with friends (like Splitwise), and visualize your expenses with charts.
 
 **Currency: Indian Rupee (₹)**
