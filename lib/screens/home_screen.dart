@@ -30,6 +30,7 @@ class _HomeScreenState extends State<HomeScreen> {
   void initState() {
     super.initState();
     Future.microtask(() {
+      if (!mounted) return;
       Provider.of<ExpenseProvider>(context, listen: false).loadExpenses();
       Provider.of<UdhariProvider>(context, listen: false).loadUdharis();
     });
@@ -125,8 +126,8 @@ class _HomeScreenState extends State<HomeScreen> {
       decoration: BoxDecoration(
         gradient: LinearGradient(
           colors: [
-            AppColors.primary.withOpacity(0.05),
-            AppColors.secondary.withOpacity(0.05),
+            AppColors.primary.withValues(alpha: 0.05),
+            AppColors.secondary.withValues(alpha: 0.05),
           ],
           begin: Alignment.topLeft,
           end: Alignment.bottomRight,
@@ -179,7 +180,7 @@ class _HomeScreenState extends State<HomeScreen> {
           ),
           Container(
             decoration: BoxDecoration(
-              color: AppColors.primary.withOpacity(0.1),
+              color: AppColors.primary.withValues(alpha: 0.1),
               borderRadius: BorderRadius.circular(12),
             ),
             child: IconButton(
@@ -200,7 +201,7 @@ class _HomeScreenState extends State<HomeScreen> {
           const SizedBox(width: 12),
           Container(
             decoration: BoxDecoration(
-              color: AppColors.primary.withOpacity(0.1),
+              color: AppColors.primary.withValues(alpha: 0.1),
               borderRadius: BorderRadius.circular(12),
             ),
             child: IconButton(
@@ -214,7 +215,7 @@ class _HomeScreenState extends State<HomeScreen> {
           const SizedBox(width: 12),
           Container(
             decoration: BoxDecoration(
-              color: AppColors.primary.withOpacity(0.1),
+              color: AppColors.primary.withValues(alpha: 0.1),
               borderRadius: BorderRadius.circular(12),
             ),
             child: IconButton(
@@ -271,7 +272,7 @@ class _HomeScreenState extends State<HomeScreen> {
             borderRadius: BorderRadius.circular(24),
             boxShadow: [
               BoxShadow(
-                color: AppColors.primary.withOpacity(0.4),
+                color: AppColors.primary.withValues(alpha: 0.4),
                 blurRadius: 20,
                 offset: const Offset(0, 10),
               ),
@@ -290,7 +291,7 @@ class _HomeScreenState extends State<HomeScreen> {
                         Text(
                           AppStrings.thisMonth,
                           style: TextStyle(
-                            color: Colors.white.withOpacity(0.9),
+                            color: Colors.white.withValues(alpha: 0.9),
                             fontSize: 14,
                             fontWeight: FontWeight.w500,
                           ),
@@ -309,7 +310,7 @@ class _HomeScreenState extends State<HomeScreen> {
                         Text(
                           '${provider.expenses.length} transactions',
                           style: TextStyle(
-                            color: Colors.white.withOpacity(0.8),
+                            color: Colors.white.withValues(alpha: 0.8),
                             fontSize: 13,
                           ),
                         ),
@@ -319,7 +320,7 @@ class _HomeScreenState extends State<HomeScreen> {
                   Container(
                     padding: const EdgeInsets.all(14),
                     decoration: BoxDecoration(
-                      color: Colors.white.withOpacity(0.2),
+                      color: Colors.white.withValues(alpha: 0.2),
                       borderRadius: BorderRadius.circular(16),
                     ),
                     child: const Icon(
@@ -347,7 +348,7 @@ class _HomeScreenState extends State<HomeScreen> {
             decoration: InputDecoration(
               hintText: 'Search expenses...',
               hintStyle: TextStyle(
-                color: AppColors.textSecondary.withOpacity(0.6),
+                color: AppColors.textSecondary.withValues(alpha: 0.6),
               ),
               prefixIcon: Icon(Icons.search, color: AppColors.textSecondary),
               suffixIcon: _searchController.text.isNotEmpty
@@ -437,8 +438,8 @@ class _HomeScreenState extends State<HomeScreen> {
         provider.setCategoryFilter(selected ? category : null);
       },
       selectedColor: category != null
-          ? CategoryConfig.getCategoryColor(category).withOpacity(0.2)
-          : AppColors.primary.withOpacity(0.2),
+          ? CategoryConfig.getCategoryColor(category).withValues(alpha: 0.2)
+          : AppColors.primary.withValues(alpha: 0.2),
       backgroundColor: Colors.white,
       checkmarkColor: category != null
           ? CategoryConfig.getCategoryColor(category)
@@ -480,7 +481,7 @@ class _HomeScreenState extends State<HomeScreen> {
                   Icon(
                     Icons.receipt_long_outlined,
                     size: 100,
-                    color: AppColors.textSecondary.withOpacity(0.3),
+                    color: AppColors.textSecondary.withValues(alpha: 0.3),
                   ),
                   const SizedBox(height: 20),
                   const Text(
@@ -496,7 +497,7 @@ class _HomeScreenState extends State<HomeScreen> {
                     AppStrings.addFirstExpense,
                     style: TextStyle(
                       fontSize: 14,
-                      color: AppColors.textSecondary.withOpacity(0.7),
+                      color: AppColors.textSecondary.withValues(alpha: 0.7),
                     ),
                   ),
                 ],
@@ -556,7 +557,7 @@ class _HomeScreenState extends State<HomeScreen> {
               leading: Container(
                 padding: const EdgeInsets.all(10),
                 decoration: BoxDecoration(
-                  color: AppColors.primary.withOpacity(0.1),
+                  color: AppColors.primary.withValues(alpha: 0.1),
                   borderRadius: BorderRadius.circular(12),
                 ),
                 child: const Icon(Icons.receipt, color: AppColors.primary),
@@ -576,7 +577,7 @@ class _HomeScreenState extends State<HomeScreen> {
               leading: Container(
                 padding: const EdgeInsets.all(10),
                 decoration: BoxDecoration(
-                  color: AppColors.warning.withOpacity(0.1),
+                  color: AppColors.warning.withValues(alpha: 0.1),
                   borderRadius: BorderRadius.circular(12),
                 ),
                 child: const Icon(

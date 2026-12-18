@@ -160,8 +160,8 @@ class _AddUdhariScreenState extends State<AddUdhariScreen> {
         padding: const EdgeInsets.all(16),
         decoration: BoxDecoration(
           color: isSelected
-              ? color.withOpacity(0.1)
-              : Colors.grey.withOpacity(0.05),
+              ? color.withValues(alpha: 0.1)
+              : Colors.grey.withValues(alpha: 0.05),
           borderRadius: BorderRadius.circular(12),
           border: Border.all(
             color: isSelected ? color : Colors.transparent,
@@ -191,7 +191,7 @@ class _AddUdhariScreenState extends State<AddUdhariScreen> {
               style: TextStyle(
                 fontSize: 11,
                 color: isSelected
-                    ? color.withOpacity(0.7)
+                    ? color.withValues(alpha: 0.7)
                     : AppColors.textSecondary,
               ),
               textAlign: TextAlign.center,
@@ -373,7 +373,7 @@ class _AddUdhariScreenState extends State<AddUdhariScreen> {
               Container(
                 padding: const EdgeInsets.all(12),
                 decoration: BoxDecoration(
-                  color: AppColors.primary.withOpacity(0.1),
+                  color: AppColors.primary.withValues(alpha: 0.1),
                   borderRadius: BorderRadius.circular(10),
                 ),
                 child: const Icon(
@@ -435,7 +435,7 @@ class _AddUdhariScreenState extends State<AddUdhariScreen> {
               Container(
                 padding: const EdgeInsets.all(12),
                 decoration: BoxDecoration(
-                  color: AppColors.warning.withOpacity(0.1),
+                  color: AppColors.warning.withValues(alpha: 0.1),
                   borderRadius: BorderRadius.circular(10),
                 ),
                 child: const Icon(

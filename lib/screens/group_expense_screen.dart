@@ -57,7 +57,7 @@ class _GroupExpenseScreenState extends State<GroupExpenseScreen>
                 leading: Container(
                   padding: const EdgeInsets.all(8),
                   decoration: BoxDecoration(
-                    color: const Color(0xFF6366F1).withOpacity(0.1),
+                    color: const Color(0xFF6366F1).withValues(alpha: 0.1),
                     borderRadius: BorderRadius.circular(8),
                   ),
                   child: const Icon(Icons.person_add, color: Color(0xFF6366F1)),
@@ -81,7 +81,7 @@ class _GroupExpenseScreenState extends State<GroupExpenseScreen>
                 leading: Container(
                   padding: const EdgeInsets.all(8),
                   decoration: BoxDecoration(
-                    color: const Color(0xFF6366F1).withOpacity(0.1),
+                    color: const Color(0xFF6366F1).withValues(alpha: 0.1),
                     borderRadius: BorderRadius.circular(8),
                   ),
                   child: const Icon(
@@ -144,8 +144,8 @@ class _GroupExpenseScreenState extends State<GroupExpenseScreen>
       decoration: BoxDecoration(
         gradient: LinearGradient(
           colors: [
-            const Color(0xFF6366F1).withOpacity(0.1),
-            const Color(0xFF8B5CF6).withOpacity(0.05),
+            const Color(0xFF6366F1).withValues(alpha: 0.1),
+            const Color(0xFF8B5CF6).withValues(alpha: 0.05),
           ],
           begin: Alignment.topLeft,
           end: Alignment.bottomRight,
@@ -156,7 +156,7 @@ class _GroupExpenseScreenState extends State<GroupExpenseScreen>
           Container(
             padding: const EdgeInsets.all(12),
             decoration: BoxDecoration(
-              color: const Color(0xFF6366F1).withOpacity(0.2),
+              color: const Color(0xFF6366F1).withValues(alpha: 0.2),
               borderRadius: BorderRadius.circular(16),
             ),
             child: const Icon(Icons.people, color: Color(0xFF6366F1), size: 28),
@@ -200,7 +200,7 @@ class _GroupExpenseScreenState extends State<GroupExpenseScreen>
         borderRadius: BorderRadius.circular(16),
         boxShadow: [
           BoxShadow(
-            color: Colors.grey.withOpacity(0.1),
+            color: Colors.grey.withValues(alpha: 0.1),
             blurRadius: 10,
             offset: const Offset(0, 4),
           ),
@@ -283,7 +283,7 @@ class FriendsTab extends StatelessWidget {
                 borderRadius: BorderRadius.circular(16),
                 boxShadow: [
                   BoxShadow(
-                    color: const Color(0xFF6366F1).withOpacity(0.3),
+                    color: const Color(0xFF6366F1).withValues(alpha: 0.3),
                     blurRadius: 20,
                     offset: const Offset(0, 10),
                   ),
@@ -314,7 +314,7 @@ class FriendsTab extends StatelessWidget {
                   Container(
                     width: 1,
                     height: 40,
-                    color: Colors.white.withOpacity(0.3),
+                    color: Colors.white.withValues(alpha: 0.3),
                   ),
                   Expanded(
                     child: Column(
@@ -339,7 +339,7 @@ class FriendsTab extends StatelessWidget {
                   Container(
                     width: 1,
                     height: 40,
-                    color: Colors.white.withOpacity(0.3),
+                    color: Colors.white.withValues(alpha: 0.3),
                   ),
                   Expanded(
                     child: Column(
@@ -410,7 +410,7 @@ class FriendsTab extends StatelessWidget {
                           radius: 28,
                           backgroundColor: const Color(
                             0xFF6366F1,
-                          ).withOpacity(0.2),
+                          ).withValues(alpha: 0.2),
                           child: Text(
                             friend.name.substring(0, 1).toUpperCase(),
                             style: const TextStyle(
@@ -658,7 +658,7 @@ class ExpensesTab extends StatelessWidget {
                             ],
                           ),
                         );
-                      }).toList(),
+                      }),
                     ],
                   ),
                 ),
@@ -734,7 +734,7 @@ class SettlementsTab extends StatelessWidget {
                 child: Row(
                   children: [
                     CircleAvatar(
-                      backgroundColor: const Color(0xFF6366F1).withOpacity(0.2),
+                      backgroundColor: const Color(0xFF6366F1).withValues(alpha: 0.2),
                       child: Text(
                         fromName.substring(0, 1).toUpperCase(),
                         style: const TextStyle(

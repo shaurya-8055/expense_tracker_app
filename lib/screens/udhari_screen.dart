@@ -20,9 +20,10 @@ class _UdhariScreenState extends State<UdhariScreen>
   void initState() {
     super.initState();
     _tabController = TabController(length: 3, vsync: this);
-    Future.microtask(
-      () => Provider.of<UdhariProvider>(context, listen: false).loadUdharis(),
-    );
+    Future.microtask(() {
+      if (!mounted) return;
+      Provider.of<UdhariProvider>(context, listen: false).loadUdharis();
+    });
   }
 
   @override
@@ -75,8 +76,8 @@ class _UdhariScreenState extends State<UdhariScreen>
       decoration: BoxDecoration(
         gradient: LinearGradient(
           colors: [
-            AppColors.warning.withOpacity(0.1),
-            AppColors.warning.withOpacity(0.05),
+            AppColors.warning.withValues(alpha: 0.1),
+            AppColors.warning.withValues(alpha: 0.05),
           ],
           begin: Alignment.topLeft,
           end: Alignment.bottomRight,
@@ -87,7 +88,7 @@ class _UdhariScreenState extends State<UdhariScreen>
           Container(
             padding: const EdgeInsets.all(12),
             decoration: BoxDecoration(
-              color: AppColors.warning.withOpacity(0.2),
+              color: AppColors.warning.withValues(alpha: 0.2),
               borderRadius: BorderRadius.circular(16),
             ),
             child: const Icon(
@@ -135,7 +136,7 @@ class _UdhariScreenState extends State<UdhariScreen>
         borderRadius: BorderRadius.circular(16),
         boxShadow: [
           BoxShadow(
-            color: Colors.grey.withOpacity(0.1),
+            color: Colors.grey.withValues(alpha: 0.1),
             blurRadius: 10,
             offset: const Offset(0, 4),
           ),
@@ -174,8 +175,8 @@ class _UdhariScreenState extends State<UdhariScreen>
           decoration: BoxDecoration(
             gradient: LinearGradient(
               colors: provider.netBalance >= 0
-                  ? [AppColors.success, AppColors.success.withOpacity(0.8)]
-                  : [AppColors.error, AppColors.error.withOpacity(0.8)],
+                  ? [AppColors.success, AppColors.success.withValues(alpha: 0.8)]
+                  : [AppColors.error, AppColors.error.withValues(alpha: 0.8)],
               begin: Alignment.topLeft,
               end: Alignment.bottomRight,
             ),
@@ -186,7 +187,7 @@ class _UdhariScreenState extends State<UdhariScreen>
                     (provider.netBalance >= 0
                             ? AppColors.success
                             : AppColors.error)
-                        .withOpacity(0.4),
+                        .withValues(alpha: 0.4),
                 blurRadius: 20,
                 offset: const Offset(0, 10),
               ),
@@ -207,7 +208,7 @@ class _UdhariScreenState extends State<UdhariScreen>
                   Container(
                     width: 2,
                     height: 50,
-                    color: Colors.white.withOpacity(0.3),
+                    color: Colors.white.withValues(alpha: 0.3),
                   ),
                   Expanded(
                     child: _buildSummaryItem(
@@ -225,7 +226,7 @@ class _UdhariScreenState extends State<UdhariScreen>
                   horizontal: 20,
                 ),
                 decoration: BoxDecoration(
-                  color: Colors.white.withOpacity(0.2),
+                  color: Colors.white.withValues(alpha: 0.2),
                   borderRadius: BorderRadius.circular(16),
                 ),
                 child: Row(
@@ -245,7 +246,7 @@ class _UdhariScreenState extends State<UdhariScreen>
                         Text(
                           'Net Balance',
                           style: TextStyle(
-                            color: Colors.white.withOpacity(0.9),
+                            color: Colors.white.withValues(alpha: 0.9),
                             fontSize: 13,
                             fontWeight: FontWeight.w500,
                           ),
@@ -318,14 +319,14 @@ class _UdhariScreenState extends State<UdhariScreen>
                 Icon(
                   Icons.account_balance_wallet_outlined,
                   size: 80,
-                  color: AppColors.textSecondary.withOpacity(0.5),
+                  color: AppColors.textSecondary.withValues(alpha: 0.5),
                 ),
                 const SizedBox(height: 16),
                 Text(
                   'No ${filterType != null ? filterType.name : ''} udhari records',
                   style: TextStyle(
                     fontSize: 16,
-                    color: AppColors.textSecondary.withOpacity(0.7),
+                    color: AppColors.textSecondary.withValues(alpha: 0.7),
                   ),
                 ),
               ],
@@ -372,7 +373,7 @@ class _UdhariScreenState extends State<UdhariScreen>
               Row(
                 children: [
                   CircleAvatar(
-                    backgroundColor: color.withOpacity(0.1),
+                    backgroundColor: color.withValues(alpha: 0.1),
                     child: Icon(
                       isGiven ? Icons.arrow_downward : Icons.arrow_upward,
                       color: color,
@@ -465,8 +466,8 @@ class _UdhariScreenState extends State<UdhariScreen>
                     ),
                     decoration: BoxDecoration(
                       color: udhari.isSettled
-                          ? AppColors.success.withOpacity(0.1)
-                          : AppColors.warning.withOpacity(0.1),
+                          ? AppColors.success.withValues(alpha: 0.1)
+                          : AppColors.warning.withValues(alpha: 0.1),
                       borderRadius: BorderRadius.circular(6),
                     ),
                     child: Text(

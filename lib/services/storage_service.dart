@@ -1,4 +1,5 @@
 import 'dart:convert';
+import 'package:flutter/foundation.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import '../models/expense.dart';
 
@@ -17,7 +18,7 @@ class StorageService {
       final List<dynamic> decoded = json.decode(expensesJson);
       return decoded.map((item) => Expense.fromJson(item)).toList();
     } catch (e) {
-      print('Error loading expenses: $e');
+      debugPrint('Error loading expenses: $e');
       return [];
     }
   }
@@ -30,7 +31,7 @@ class StorageService {
       );
       await prefs.setString(_expensesKey, encoded);
     } catch (e) {
-      print('Error saving expenses: $e');
+      debugPrint('Error saving expenses: $e');
     }
   }
 

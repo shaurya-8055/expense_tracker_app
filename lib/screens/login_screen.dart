@@ -174,7 +174,7 @@ class _LoginScreenState extends State<LoginScreen> {
                       borderRadius: BorderRadius.circular(20),
                       boxShadow: [
                         BoxShadow(
-                          color: AppColors.primary.withOpacity(0.3),
+                          color: AppColors.primary.withValues(alpha: 0.3),
                           blurRadius: 20,
                           offset: const Offset(0, 8),
                         ),
@@ -213,7 +213,7 @@ class _LoginScreenState extends State<LoginScreen> {
                   borderRadius: BorderRadius.circular(20),
                   boxShadow: [
                     BoxShadow(
-                      color: Colors.black.withOpacity(0.1),
+                      color: Colors.black.withValues(alpha: 0.1),
                       blurRadius: 20,
                       offset: const Offset(0, 10),
                     ),
@@ -228,7 +228,7 @@ class _LoginScreenState extends State<LoginScreen> {
                         color: AppColors.background,
                         borderRadius: BorderRadius.circular(12),
                         border: Border.all(
-                          color: AppColors.textSecondary.withOpacity(0.2),
+                          color: AppColors.textSecondary.withValues(alpha: 0.2),
                         ),
                       ),
                       child: Padding(
@@ -269,7 +269,7 @@ class _LoginScreenState extends State<LoginScreen> {
                         color: AppColors.background,
                         borderRadius: BorderRadius.circular(12),
                         border: Border.all(
-                          color: AppColors.textSecondary.withOpacity(0.2),
+                          color: AppColors.textSecondary.withValues(alpha: 0.2),
                         ),
                       ),
                       child: Padding(
@@ -311,10 +311,10 @@ class _LoginScreenState extends State<LoginScreen> {
                       Container(
                         padding: const EdgeInsets.all(12),
                         decoration: BoxDecoration(
-                          color: AppColors.error.withOpacity(0.1),
+                          color: AppColors.error.withValues(alpha: 0.1),
                           borderRadius: BorderRadius.circular(8),
                           border: Border.all(
-                            color: AppColors.error.withOpacity(0.3),
+                            color: AppColors.error.withValues(alpha: 0.3),
                           ),
                         ),
                         child: Row(
@@ -346,14 +346,14 @@ class _LoginScreenState extends State<LoginScreen> {
                   gradient: LinearGradient(
                     colors: [
                       AppColors.primary,
-                      AppColors.primary.withOpacity(0.8),
+                      AppColors.primary.withValues(alpha: 0.8),
                     ],
                     begin: Alignment.centerLeft,
                     end: Alignment.centerRight,
                   ),
                   boxShadow: [
                     BoxShadow(
-                      color: AppColors.primary.withOpacity(0.3),
+                      color: AppColors.primary.withValues(alpha: 0.3),
                       blurRadius: 15,
                       offset: const Offset(0, 8),
                     ),
@@ -402,7 +402,7 @@ class _LoginScreenState extends State<LoginScreen> {
               const SizedBox(height: 16),
 
               // Regular Login Button
-              Container(
+              SizedBox(
                 width: double.infinity,
                 height: 56,
                 child: OutlinedButton(
@@ -510,7 +510,7 @@ class _LoginScreenState extends State<LoginScreen> {
               const SizedBox(height: 20),
 
               // Register Button
-              Container(
+              SizedBox(
                 width: double.infinity,
                 height: 56,
                 child: TextButton(

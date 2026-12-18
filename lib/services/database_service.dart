@@ -1,5 +1,6 @@
 import 'dart:convert';
 import 'dart:io';
+import 'package:flutter/foundation.dart';
 import 'package:http/http.dart' as http;
 import 'package:web_socket_channel/web_socket_channel.dart';
 import '../models/expense.dart';
@@ -44,18 +45,18 @@ class DatabaseService {
             final Map<String, dynamic> update = json.decode(data);
             _onDataUpdate?.call(update);
           } catch (e) {
-            print('Error parsing WebSocket data: $e');
+            debugPrint('Error parsing WebSocket data: $e');
           }
         },
         onError: (error) {
-          print('WebSocket error: $error');
+          debugPrint('WebSocket error: $error');
           // Attempt to reconnect after 5 seconds
           Future.delayed(Duration(seconds: 5), () {
             connectWebSocket(onDataUpdate: onDataUpdate);
           });
         },
         onDone: () {
-          print('WebSocket connection closed');
+          debugPrint('WebSocket connection closed');
           // Attempt to reconnect after 3 seconds
           Future.delayed(Duration(seconds: 3), () {
             connectWebSocket(onDataUpdate: onDataUpdate);
@@ -63,7 +64,7 @@ class DatabaseService {
         },
       );
     } catch (e) {
-      print('Failed to connect WebSocket: $e');
+      debugPrint('Failed to connect WebSocket: $e');
     }
   }
 
@@ -562,7 +563,7 @@ class DatabaseService {
       try {
         _wsChannel!.sink.add(json.encode(update));
       } catch (e) {
-        print('Failed to broadcast update: $e');
+        debugPrint('Failed to broadcast update: $e');
       }
     }
   }
@@ -604,7 +605,7 @@ class DatabaseService {
       }
       return false;
     } catch (e) {
-      print('Error checking user existence: $e');
+      debugPrint('Error checking user existence: $e');
       return false;
     }
   }
@@ -624,7 +625,7 @@ class DatabaseService {
       }
       return null;
     } catch (e) {
-      print('Error getting user by phone: $e');
+      debugPrint('Error getting user by phone: $e');
       return null;
     }
   }
@@ -648,7 +649,7 @@ class DatabaseService {
       }
       return null;
     } catch (e) {
-      print('Error registering user: $e');
+      debugPrint('Error registering user: $e');
       return null;
     }
   }
@@ -666,7 +667,7 @@ class DatabaseService {
       }
       return [];
     } catch (e) {
-      print('Error searching users: $e');
+      debugPrint('Error searching users: $e');
       return [];
     }
   }
