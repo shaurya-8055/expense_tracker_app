@@ -57,7 +57,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
         });
       }
     } catch (e) {
-      print('Error loading user data: $e');
+      debugPrint('Error loading user data: $e');
     }
 
     setState(() {
@@ -293,7 +293,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
                       shape: RoundedRectangleBorder(
                         borderRadius: BorderRadius.circular(12),
                         side: BorderSide(
-                          color: AppColors.textSecondary.withOpacity(0.2),
+                          color: AppColors.textSecondary.withValues(alpha: 0.2),
                         ),
                       ),
                       child: Padding(
@@ -329,7 +329,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
                       shape: RoundedRectangleBorder(
                         borderRadius: BorderRadius.circular(12),
                         side: BorderSide(
-                          color: AppColors.textSecondary.withOpacity(0.2),
+                          color: AppColors.textSecondary.withValues(alpha: 0.2),
                         ),
                       ),
                       child: Padding(
@@ -362,13 +362,13 @@ class _ProfileScreenState extends State<ProfileScreen> {
                         padding: const EdgeInsets.all(12),
                         decoration: BoxDecoration(
                           color: _successMessage != null
-                              ? AppColors.success.withOpacity(0.1)
-                              : AppColors.error.withOpacity(0.1),
+                              ? AppColors.success.withValues(alpha: 0.1)
+                              : AppColors.error.withValues(alpha: 0.1),
                           borderRadius: BorderRadius.circular(8),
                           border: Border.all(
                             color: _successMessage != null
-                                ? AppColors.success.withOpacity(0.3)
-                                : AppColors.error.withOpacity(0.3),
+                                ? AppColors.success.withValues(alpha: 0.3)
+                                : AppColors.error.withValues(alpha: 0.3),
                           ),
                         ),
                         child: Row(

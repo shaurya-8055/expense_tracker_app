@@ -1,8 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:fast_contacts/fast_contacts.dart';
-import 'package:provider/provider.dart';
 import '../services/contact_service.dart';
-import '../providers/synced_group_expense_provider.dart';
 import '../utils/constants.dart';
 import '../widgets/connection_status_widgets.dart';
 
@@ -28,7 +26,7 @@ class _ContactPickerScreenState extends State<ContactPickerScreen>
   List<ContactMatch> _friendsWithAccounts = [];
   List<Contact> _allContacts = [];
   List<Contact> _filteredContacts = [];
-  List<ContactMatch> _selectedContacts = [];
+  final List<ContactMatch> _selectedContacts = [];
 
   bool _isLoading = true;
   bool _hasPermission = false;
@@ -123,20 +121,12 @@ class _ContactPickerScreenState extends State<ContactPickerScreen>
     if (_selectedContacts.isEmpty) return;
 
     try {
-      final provider = Provider.of<SyncedGroupExpenseProvider>(
-        context,
-        listen: false,
-      );
-
       setState(() {
         _isLoading = true;
       });
 
       // Add contacts as friends
       await ContactService.addContactsAsFriends(_selectedContacts);
-
-      // Refresh provider data
-      // This would trigger a refresh of the friends list
 
       if (mounted) {
         ScaffoldMessenger.of(context).showSnackBar(
@@ -482,7 +472,7 @@ class _ContactPickerScreenState extends State<ContactPickerScreen>
       margin: const EdgeInsets.symmetric(horizontal: 16, vertical: 4),
       child: ListTile(
         leading: CircleAvatar(
-          backgroundColor: AppColors.primary.withOpacity(0.1),
+          backgroundColor: AppColors.primary.withValues(alpha: 0.1),
           child: Text(
             contactMatch.displayName.isNotEmpty
                 ? contactMatch.displayName[0].toUpperCase()

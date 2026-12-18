@@ -1,3 +1,4 @@
+import 'package:flutter/foundation.dart';
 import 'package:fast_contacts/fast_contacts.dart';
 import 'package:permission_handler/permission_handler.dart';
 import '../models/group_expense.dart';
@@ -9,24 +10,24 @@ class ContactService {
 
   /// Request contacts permission from user
   static Future<bool> requestContactsPermission() async {
-    print('📱 ContactService: Checking contacts permission');
+    debugPrint('📱 ContactService: Checking contacts permission');
     final status = await Permission.contacts.status;
-    print('📱 ContactService: Current permission status: $status');
+    debugPrint('📱 ContactService: Current permission status: $status');
 
     if (status.isGranted) {
-      print('✅ ContactService: Permission already granted');
+      debugPrint('✅ ContactService: Permission already granted');
       return true;
     }
 
     if (status.isDenied) {
-      print('📱 ContactService: Permission denied, requesting...');
+      debugPrint('📱 ContactService: Permission denied, requesting...');
       final result = await Permission.contacts.request();
-      print('📱 ContactService: Permission request result: $result');
+      debugPrint('📱 ContactService: Permission request result: $result');
       return result.isGranted;
     }
 
     if (status.isPermanentlyDenied) {
-      print(
+      debugPrint(
         '❌ ContactService: Permission permanently denied, opening settings',
       );
       // Guide user to settings to enable permission
@@ -34,34 +35,34 @@ class ContactService {
       return false;
     }
 
-    print('📱 ContactService: Requesting permission for other status: $status');
+    debugPrint('📱 ContactService: Requesting permission for other status: $status');
     final result = await Permission.contacts.request();
-    print('📱 ContactService: Permission request result: $result');
+    debugPrint('📱 ContactService: Permission request result: $result');
     return result.isGranted;
   }
 
   /// Fetch all contacts from device
   static Future<List<Contact>> fetchContacts() async {
-    print('📱 ContactService: fetchContacts called');
+    debugPrint('📱 ContactService: fetchContacts called');
 
     if (_contactsLoaded && _cachedContacts.isNotEmpty) {
-      print(
+      debugPrint(
         '📱 ContactService: Using cached contacts (${_cachedContacts.length})',
       );
       return _cachedContacts;
     }
 
-    print('📱 ContactService: Requesting contacts permission');
+    debugPrint('📱 ContactService: Requesting contacts permission');
     final hasPermission = await requestContactsPermission();
     if (!hasPermission) {
-      print('❌ ContactService: Contacts permission denied');
+      debugPrint('❌ ContactService: Contacts permission denied');
       throw Exception('Contacts permission denied');
     }
 
-    print('✅ ContactService: Permission granted, fetching contacts');
+    debugPrint('✅ ContactService: Permission granted, fetching contacts');
     try {
       final contacts = await FastContacts.getAllContacts();
-      print('📱 ContactService: Retrieved ${contacts.length} total contacts');
+      debugPrint('📱 ContactService: Retrieved ${contacts.length} total contacts');
 
       // Filter contacts that have phone numbers and names
       _cachedContacts = contacts
@@ -71,7 +72,7 @@ class ContactService {
           )
           .toList();
 
-      print(
+      debugPrint(
         '📱 ContactService: Filtered to ${_cachedContacts.length} contacts with phone numbers',
       );
 
@@ -82,7 +83,7 @@ class ContactService {
         i++
       ) {
         final contact = _cachedContacts[i];
-        print(
+        debugPrint(
           '📱 ContactService: Contact ${i + 1}: ${contact.displayName} - ${contact.phones.first.number}',
         );
       }
@@ -90,7 +91,7 @@ class ContactService {
       _contactsLoaded = true;
       return _cachedContacts;
     } catch (e) {
-      print('❌ ContactService: Failed to fetch contacts: $e');
+      debugPrint('❌ ContactService: Failed to fetch contacts: $e');
       throw Exception('Failed to fetch contacts: $e');
     }
   }
@@ -124,7 +125,7 @@ class ContactService {
             break; // Found a match for this contact, no need to check other numbers
           }
         } catch (e) {
-          print('Error checking user existence for $cleanPhone: $e');
+          debugPrint('Error checking user existence for $cleanPhone: $e');
         }
       }
     }
@@ -173,7 +174,7 @@ class ContactService {
         );
         inviteLinks.add(inviteLink);
       } catch (e) {
-        print('Error creating invite for ${contact.displayName}: $e');
+        debugPrint('Error creating invite for ${contact.displayName}: $e');
       }
     }
 
@@ -199,7 +200,7 @@ class ContactService {
 
         await DatabaseService.addFriend(friend);
       } catch (e) {
-        print('Error adding friend ${match.contact.displayName}: $e');
+        debugPrint('Error adding friend ${match.contact.displayName}: $e');
       }
     }
   }

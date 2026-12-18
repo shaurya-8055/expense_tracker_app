@@ -102,7 +102,7 @@ class ExpenseProvider with ChangeNotifier {
         _expenses = [];
       }
     } catch (e) {
-      print('Error loading expenses: $e');
+      debugPrint('Error loading expenses: $e');
       _expenses = [];
     }
 
@@ -120,7 +120,7 @@ class ExpenseProvider with ChangeNotifier {
         throw Exception('User not authenticated');
       }
     } catch (e) {
-      print('Error adding expense: $e');
+      debugPrint('Error adding expense: $e');
       rethrow;
     }
     notifyListeners();
@@ -139,7 +139,7 @@ class ExpenseProvider with ChangeNotifier {
         }
       }
     } catch (e) {
-      print('Error updating expense: $e');
+      debugPrint('Error updating expense: $e');
       rethrow;
     }
     notifyListeners();
@@ -155,7 +155,7 @@ class ExpenseProvider with ChangeNotifier {
         throw Exception('User not authenticated');
       }
     } catch (e) {
-      print('Error deleting expense: $e');
+      debugPrint('Error deleting expense: $e');
       rethrow;
     }
     notifyListeners();

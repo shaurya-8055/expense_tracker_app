@@ -52,7 +52,7 @@ class SyncedGroupExpenseProvider with ChangeNotifier {
       // Listen for connectivity changes
       Connectivity().onConnectivityChanged.listen(_onConnectivityChanged);
     } catch (e) {
-      print('Error initializing SyncedGroupExpenseProvider: $e');
+      debugPrint('Error initializing SyncedGroupExpenseProvider: $e');
       // Fallback to local storage
       await _loadFromLocal();
     } finally {
@@ -87,10 +87,9 @@ class SyncedGroupExpenseProvider with ChangeNotifier {
   void _handleRealTimeUpdate(Map<String, dynamic> update) {
     final type = update['type'];
     final data = update['data'];
-    final userId = update['userId'];
 
     // Don't process updates from self
-    // if (userId == DatabaseService.currentUserId) return;
+    // if (update['userId'] == DatabaseService.currentUserId) return;
 
     switch (type) {
       case 'friend_added':
@@ -159,7 +158,7 @@ class SyncedGroupExpenseProvider with ChangeNotifier {
       // Save to local storage for offline access
       await _saveToLocal();
     } catch (e) {
-      print('Error loading from server: $e');
+      debugPrint('Error loading from server: $e');
       // Fallback to local storage
       await _loadFromLocal();
     }
@@ -185,7 +184,7 @@ class SyncedGroupExpenseProvider with ChangeNotifier {
       // This is a simplified sync - in a real app you'd need conflict resolution
       await _loadFromServer();
     } catch (e) {
-      print('Error syncing with server: $e');
+      debugPrint('Error syncing with server: $e');
     }
   }
 
@@ -202,7 +201,7 @@ class SyncedGroupExpenseProvider with ChangeNotifier {
       try {
         await DatabaseService.addFriend(friend);
       } catch (e) {
-        print('Error syncing friend to server: $e');
+        debugPrint('Error syncing friend to server: $e');
         // In a real app, you'd queue this for retry when back online
       }
     }
@@ -220,7 +219,7 @@ class SyncedGroupExpenseProvider with ChangeNotifier {
         try {
           await DatabaseService.updateFriend(updatedFriend);
         } catch (e) {
-          print('Error syncing friend update to server: $e');
+          debugPrint('Error syncing friend update to server: $e');
         }
       }
     }
@@ -236,7 +235,7 @@ class SyncedGroupExpenseProvider with ChangeNotifier {
       try {
         await DatabaseService.deleteFriend(id);
       } catch (e) {
-        print('Error syncing friend deletion to server: $e');
+        debugPrint('Error syncing friend deletion to server: $e');
       }
     }
   }
@@ -261,7 +260,7 @@ class SyncedGroupExpenseProvider with ChangeNotifier {
       try {
         await DatabaseService.addGroupExpense(expense);
       } catch (e) {
-        print('Error syncing group expense to server: $e');
+        debugPrint('Error syncing group expense to server: $e');
       }
     }
   }
@@ -281,7 +280,7 @@ class SyncedGroupExpenseProvider with ChangeNotifier {
         try {
           await DatabaseService.updateGroupExpense(updatedExpense);
         } catch (e) {
-          print('Error syncing group expense update to server: $e');
+          debugPrint('Error syncing group expense update to server: $e');
         }
       }
     }
@@ -297,7 +296,7 @@ class SyncedGroupExpenseProvider with ChangeNotifier {
       try {
         await DatabaseService.deleteGroupExpense(id);
       } catch (e) {
-        print('Error syncing group expense deletion to server: $e');
+        debugPrint('Error syncing group expense deletion to server: $e');
       }
     }
   }
@@ -417,7 +416,7 @@ class SyncedGroupExpenseProvider with ChangeNotifier {
           friendEmail,
         );
       } catch (e) {
-        print('Error creating invite: $e');
+        debugPrint('Error creating invite: $e');
         // Generate a local invite link as fallback
         return 'expense://invite/local_${DateTime.now().millisecondsSinceEpoch}';
       }
@@ -435,7 +434,7 @@ class SyncedGroupExpenseProvider with ChangeNotifier {
         await _loadFromServer();
         notifyListeners();
       } catch (e) {
-        print('Error accepting invite: $e');
+        debugPrint('Error accepting invite: $e');
       }
     }
   }

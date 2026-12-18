@@ -162,6 +162,7 @@ class _FriendsManagementScreenState extends State<FriendsManagementScreen> {
       ),
     );
 
+    if (!mounted) return;
     if (result == true && nameController.text.trim().isNotEmpty) {
       try {
         final provider = Provider.of<SyncedGroupExpenseProvider>(
@@ -340,7 +341,7 @@ class _FriendsManagementScreenState extends State<FriendsManagementScreen> {
               ? Colors.green.shade100
               : balance < 0
               ? Colors.red.shade100
-              : AppColors.primary.withOpacity(0.1),
+              : AppColors.primary.withValues(alpha: 0.1),
           child: Text(
             friend.name.isNotEmpty ? friend.name[0].toUpperCase() : '?',
             style: TextStyle(
@@ -549,19 +550,19 @@ class _FriendsManagementScreenState extends State<FriendsManagementScreen> {
   void _deleteFriend(Friend friend, SyncedGroupExpenseProvider provider) {
     showDialog(
       context: context,
-      builder: (context) => AlertDialog(
+      builder: (dialogContext) => AlertDialog(
         title: Text('Remove ${friend.name}?'),
         content: const Text(
           'This will remove them from your friends list. Shared expense history will be preserved.',
         ),
         actions: [
           TextButton(
-            onPressed: () => Navigator.pop(context),
+            onPressed: () => Navigator.pop(dialogContext),
             child: const Text('Cancel'),
           ),
           TextButton(
             onPressed: () async {
-              Navigator.pop(context);
+              Navigator.pop(dialogContext);
               try {
                 await provider.deleteFriend(friend.id);
                 if (mounted) {
